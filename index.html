@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Santiago Quintero"/>
+    <link rel="icon" href="./img/favicon.ico" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles.css"/>
+
+    <title>Shader Model</title>
+</head>
+<body>
+    <pre><code class="language-glsl" style="font-size: 11px;">
+        precision highp float;
+        uniform vec2 u_resolution;
+        uniform float u_time;
+        varying vec2 v_texcoord;
+        void main() {
+            vec2 uv = v_texcoord * 0.5 + 0.5;
+            float t = sin(u_time) * 0.5 + 0.5;
+            gl_FragColor = vec4(uv, t, 1.);
+        }</code></pre>
+ 
+    <canvas id="canvas" class="canvas"></canvas>
+
+    <script src="./canvas.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
